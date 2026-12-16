@@ -51,6 +51,35 @@ namespace HudElementMover
         private static volatile HashSet<MyStatControls> hiddenStats = new HashSet<MyStatControls>();
         private static bool notificationsHidden;
 
+        private static readonly PropertyInfo pHudDefinition = AccessTools.Property(typeof(MyHud), "HudDefinition");
+
+        // Stat groups are saved per HUD definition, so HUD mods that swap the definition keep their own offsets.
+        // The key strings are cached and only rebuilt when the HUD definition object changes (no per-frame allocations).
+        private static object cachedDef;
+        private static string cachedPrefix = Ids.StatPrefix;
+        private static readonly List<string> keyCache = new List<string>();
+
+        private static void CheckDefinition()
+        {
+            object def = null;
+            try { def = pHudDefinition?.GetValue(null, null); } catch { }
+            if (ReferenceEquals(def, cachedDef) && keyCache.Count > 0) return;
+            bool changed = !ReferenceEquals(def, cachedDef);
+            cachedDef = def;
+            string sub = null;
+            try { sub = (def as VRage.Game.MyDefinitionBase)?.Id.SubtypeName; } catch { }
+            cachedPrefix = string.IsNullOrEmpty(sub) ? Ids.StatPrefix : Ids.StatPrefix + sub + "_";
+            keyCache.Clear();
+            if (changed && Plugin.Config != null && Stats.Count > 0) RefreshHidden();
+        }
+
+        public static string StatKey(int index)
+        {
+            CheckDefinition();
+            while (keyCache.Count <= index) keyCache.Add(cachedPrefix + keyCache.Count);
+            return keyCache[index];
+        }
+
         public static void Apply(Harmony h)
         {
             h.Patch(AccessTools.Method(HudType, "RecreateControls"), postfix: new HarmonyMethod(typeof(HudPatches), nameof(RecreatePostfix)));
@@ -70,7 +99,7 @@ namespace HudElementMover
             var cfg = Plugin.Config;
             var set = new HashSet<MyStatControls>();
             for (int i = 0; i < Stats.Count; i++)
-                if (cfg.Get(Ids.StatPrefix + i).Hidden) set.Add(Stats[i]);
+                if (cfg.Get(StatKey(i)).Hidden) set.Add(Stats[i]);
             hiddenStats = set;
             notificationsHidden = cfg.Get(Ids.Notifications).Hidden;
         }
@@ -159,7 +188,7 @@ namespace HudElementMover
                 var screen = new Vector2(MySandboxGame.ScreenSize.X, MySandboxGame.ScreenSize.Y);
                 for (int i = 0; i < Stats.Count; i++)
                 {
-                    s = cfg.Get(Ids.StatPrefix + i);
+                    s = cfg.Get(StatKey(i));
                     var target = statBasePx[i] + new Vector2(s.X, s.Y) * screen;
                     if (Stats[i].Position != target) Stats[i].Position = target;
                 }

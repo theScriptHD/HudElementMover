@@ -10,7 +10,7 @@ using VRage.Utils;
 namespace HudElementMover
 {
     // HUD Element Mover: move or hide vanilla HUD elements (client side only).
-    // Ctrl+Shift+H in a running session opens the editor.
+    // Ctrl+Shift+F9 in a running session opens the editor.
     public class Plugin : IPlugin
     {
         public static MoverConfig Config;
