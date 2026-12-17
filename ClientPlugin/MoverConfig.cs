@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Xml.Serialization;
 using VRage.FileSystem;
+using VRage.Input;
 using VRage.Utils;
 
 namespace HudElementMover
@@ -18,7 +19,26 @@ namespace HudElementMover
     // Saved in %AppData%\SpaceEngineers\Storage\HudElementMover.xml
     public class MoverConfig
     {
+        // Editor hotkey: Ctrl+Shift+<Hotkey>. Any name of the VRage.Input.MyKeys enum.
+        // Default OemPipe = the backslash / pipe key on US layouts, the "^" key on German layouts.
+        // Pick a key without a game binding: F1-F12 are all taken by the game.
+        public string Hotkey = "OemPipe";
+
         public List<ElementSetting> Elements = new List<ElementSetting>();
+
+        [XmlIgnore] private MyKeys? hotkeyParsed;
+        [XmlIgnore] public MyKeys HotkeyKey
+        {
+            get
+            {
+                if (hotkeyParsed == null)
+                {
+                    MyKeys k;
+                    hotkeyParsed = Enum.TryParse(Hotkey, true, out k) && k != MyKeys.None ? k : MyKeys.OemPipe;
+                }
+                return hotkeyParsed.Value;
+            }
+        }
 
         [XmlIgnore] private Dictionary<string, ElementSetting> lookup;
 

@@ -11,7 +11,7 @@ using VRageMath;
 namespace HudElementMover
 {
     // Edit mode: drag = move, right click = hide/show, R = reset element, Shift+R = reset all,
-    // arrow keys = nudge, Esc or Ctrl+Shift+F9 = save and close.
+    // arrow keys = nudge, Esc or the hotkey = save and close.
     public class EditorScreen : MyGuiScreenBase
     {
         private const string Blank = "Textures\\GUI\\Blank.dds";
@@ -48,7 +48,7 @@ namespace HudElementMover
 
         public static bool IsHotkey(IMyInput input)
         {
-            return input.IsAnyCtrlKeyPressed() && input.IsAnyShiftKeyPressed() && input.IsNewKeyPressed(MyKeys.F9);
+            return input.IsAnyCtrlKeyPressed() && input.IsAnyShiftKeyPressed() && input.IsNewKeyPressed(Plugin.Config.HotkeyKey);
         }
 
         public override bool CloseScreen(bool isUnloading = false)
@@ -259,7 +259,7 @@ namespace HudElementMover
                 MyGuiManager.DrawString("White", hidden ? b.Label + " (hidden)" : b.Label, b.Rect.Position + new Vector2(0.004f, 0.004f), 0.6f, edge, MyGuiDrawAlignEnum.HORISONTAL_LEFT_AND_VERTICAL_TOP);
             }
 
-            const string help = "HUD EDITOR   Drag = move   Right click = hide/show   Arrows = 1 px (Shift 10 px)   R = reset element   Shift+R = reset all   Esc / Ctrl+Shift+F9 = save and close";
+            string help = "HUD EDITOR   Drag = move   Right click = hide/show   Arrows = 1 px (Shift 10 px)   R = reset element   Shift+R = reset all   Esc / Ctrl+Shift+" + Plugin.Config.HotkeyKey + " = save and close";
             var size = MyGuiManager.MeasureString("White", help, 0.7f);
             var pos = new Vector2(0.5f, 0.03f);
             MyGuiManager.DrawSpriteBatch(Blank, pos - new Vector2(size.X / 2f + 0.01f, 0.005f), size + new Vector2(0.02f, 0.01f), new Color(0, 0, 0, 170), MyGuiDrawAlignEnum.HORISONTAL_LEFT_AND_VERTICAL_TOP);

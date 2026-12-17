@@ -4,7 +4,7 @@ A [Pulsar](https://github.com/SpaceGT/Pulsar) client plugin for Space Engineers 
 
 ## Usage
 
-Press **Ctrl+Shift+F9** while playing to open the editor. Every supported element is shown as a labelled box.
+Press **Ctrl+Shift+\** while playing to open the editor (the key is called `OemPipe`: backslash on US layouts, the `^` key on German layouts). It is configurable, see below. Every supported element is shown as a labelled box.
 
 | Input | Action |
 |---|---|
@@ -13,7 +13,7 @@ Press **Ctrl+Shift+F9** while playing to open the editor. Every supported elemen
 | Arrow keys | Move by 1 px (hold Shift for 10 px) |
 | R | Reset the element under the mouse |
 | Shift+R | Reset all elements |
-| Esc or Ctrl+Shift+F9 | Save and close |
+| Esc or the hotkey | Save and close |
 
 ## Supported elements
 
@@ -27,6 +27,8 @@ Press **Ctrl+Shift+F9** while playing to open the editor. Every supported elemen
 The toolbar and world markers (GPS, ore, targets) are not supported. Elements can be moved and hidden, not scaled.
 
 ## Settings file
+
+The hotkey is the `<Hotkey>` entry in the file below: Ctrl+Shift plus any name of the `MyKeys` enum (VRage.Input) (default `OemPipe`). F1 to F12 are all used by the game, so pick another key.
 
 The layout is saved to `%AppData%\SpaceEngineers\Storage\HudElementMover.xml`. Delete the file to go back to the vanilla layout.
 
