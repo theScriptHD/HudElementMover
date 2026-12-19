@@ -4,7 +4,7 @@ A [Pulsar](https://github.com/SpaceGT/Pulsar) client plugin for Space Engineers 
 
 ## Usage
 
-Press **Ctrl+Shift+\** while playing to open the editor (the key is called `OemPipe`: backslash on US layouts, the `^` key on German layouts). It is configurable, see below. Every supported element is shown as a labelled box.
+Press **Ctrl+Shift+Plus** while playing to open the editor (the `+` key, called `OemPlus`; it has no default binding in the game). It is configurable, see below, because other plugins can use the same combination. Ctrl+Shift+`\` (the previous default) clashes with Toolbar Manager and Protogen Damage Control. Every supported element is shown as a labelled box.
 
 | Input | Action |
 |---|---|
@@ -28,7 +28,7 @@ The toolbar and world markers (GPS, ore, targets) are not supported. Elements ca
 
 ## Settings file
 
-The hotkey is the `<Hotkey>` entry in the file below: Ctrl+Shift plus any name of the `MyKeys` enum (VRage.Input) (default `OemPipe`). F1 to F12 are all used by the game, so pick another key.
+The hotkey is the `<Hotkey>` entry in the file below: Ctrl+Shift plus any name of the `MyKeys` enum (VRage.Input) (default `OemPlus`). F1 to F12 are all used by the game, so pick another key.
 
 The layout is saved to `%AppData%\SpaceEngineers\Storage\HudElementMover.xml`. Delete the file to go back to the vanilla layout.
 

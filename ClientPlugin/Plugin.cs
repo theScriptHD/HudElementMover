@@ -10,7 +10,7 @@ using VRage.Utils;
 namespace HudElementMover
 {
     // HUD Element Mover: move or hide vanilla HUD elements (client side only).
-    // Ctrl+Shift+<hotkey> (default OemPipe, configurable in Storage\HudElementMover.xml) opens the editor.
+    // Ctrl+Shift+<hotkey> (default OemPlus, configurable in Storage\HudElementMover.xml) opens the editor.
     public class Plugin : IPlugin
     {
         public static MoverConfig Config;
@@ -19,7 +19,7 @@ namespace HudElementMover
         public void Init(object gameInstance)
         {
             Config = MoverConfig.Load();
-            Config.Save(); // writes the file once so the Hotkey setting is visible
+            if (Config.IsNew) Config.Save(); // writes the file once so the Hotkey setting is visible; an existing file is never rewritten at startup
             harmony = new Harmony("theScriptHD.HudElementMover");
             HudPatches.Apply(harmony);
             HudPatches.RefreshHidden();
