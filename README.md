@@ -4,7 +4,7 @@ A [Pulsar](https://github.com/SpaceGT/Pulsar) client plugin for Space Engineers 
 
 ## Usage
 
-Press **Ctrl+Shift+Plus** while playing to open the editor (the `+` key, called `OemPlus`; it has no default binding in the game). It is configurable, see below, because other plugins can use the same combination. Ctrl+Shift+`\` (the previous default) clashes with Toolbar Manager and Protogen Damage Control. Every supported element is shown as a labelled box.
+Press **Ctrl+Shift+Plus** while playing to open the editor (the `+` key of the main keyboard, not the numpad; it is called `OemPlus` and has no default binding in the game; on US layouts it is the `=`/`+` key next to Backspace). It is configurable, see below, because other plugins can use the same combination. Ctrl+Shift+`\` (the previous default) clashes with Toolbar Manager and Protogen Damage Control. Every supported element is shown as a labelled box.
 
 | Input | Action |
 |---|---|

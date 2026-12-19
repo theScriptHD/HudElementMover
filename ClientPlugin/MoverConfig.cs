@@ -20,7 +20,7 @@ namespace HudElementMover
     public class MoverConfig
     {
         // Editor hotkey: Ctrl+Shift+<Hotkey>. Any name of the VRage.Input.MyKeys enum.
-        // Default OemPlus = the "+" key next to the main keys (no default binding in the game).
+        // Default OemPlus = the "+" key of the main keyboard (not the numpad +). It has no default binding in the game.
         // F1-F12, Insert, Home, End, Delete, PageUp/PageDown, Pause and ScrollLock are all used by the game.
         // Other plugins may use Ctrl+Shift+<key> too: change this entry if you see a clash.
         public string Hotkey = "OemPlus";
@@ -99,8 +99,6 @@ namespace HudElementMover
                         return new MoverConfig { IsNew = true };
                     }
                     if (cfg == null) return new MoverConfig { IsNew = true };
-                    // OemPipe was the default for a short time before it clashed with other plugins
-                    if (string.Equals(cfg.Hotkey, "OemPipe", StringComparison.OrdinalIgnoreCase)) cfg.Hotkey = "OemPlus";
                     return cfg;
                 }
             }
@@ -123,8 +121,8 @@ namespace HudElementMover
                 string tmp = path + ".tmp";
                 using (var w = File.Create(tmp))
                     new XmlSerializer(typeof(MoverConfig)).Serialize(w, this);
-                if (File.Exists(path)) File.Delete(path);
-                File.Move(tmp, path);
+                if (File.Exists(path)) File.Replace(tmp, path, null);
+                else File.Move(tmp, path);
             }
             catch (Exception e)
             {
